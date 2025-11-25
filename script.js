@@ -2,6 +2,39 @@
 document.addEventListener('DOMContentLoaded', function() {
     const introScreen = document.getElementById('introScreen');
     const mainContainer = document.getElementById('mainContainer');
+    const music = document.getElementById('bgMusic');
+
+    // Fungsi untuk memulai pengalaman
+    introScreen.addEventListener('click', function() {
+        // 1. Tambahkan efek fade out pada intro
+        introScreen.style.opacity = '0';
+        introScreen.style.transition = 'opacity 1s ease';
+
+        // 2. Putar Musik
+        // Kita set volume rendah dulu lalu naikkan perlahan (opsional) atau langsung play
+        music.volume = 0.5; 
+        music.play().catch(error => {
+            console.log("Autoplay dicegah oleh browser, user harus interaksi dulu.");
+        });
+
+        // 3. Tampilkan konten utama setelah transisi intro selesai
+        setTimeout(() => {
+            introScreen.style.display = 'none';
+            mainContainer.style.display = 'block';
+            
+            // Sedikit animasi masuk untuk container utama
+            mainContainer.style.opacity = '0';
+            setTimeout(() => {
+                mainContainer.style.transition = 'opacity 2s ease';
+                mainContainer.style.opacity = '1';
+            }, 50);
+            
+        }, 1000); // Waktu ini sesuaikan dengan durasi transisi CSS intro
+    });
+});
+document.addEventListener('DOMContentLoaded', function() {
+    const introScreen = document.getElementById('introScreen');
+    const mainContainer = document.getElementById('mainContainer');
     
     // Function to show main content
     function showMainContent() {
@@ -26,6 +59,26 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     }
+    // --- LOGIKA SCROLL ANIMATION ---
+function revealOnScroll() {
+    var reveals = document.querySelectorAll(".reveal");
+
+    for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 100; // Jarak dari bawah layar sebelum muncul
+
+        if (elementTop < windowHeight - elementVisible) {
+            reveals[i].classList.add("active");
+        }
+    }
+}
+
+// Jalankan fungsi saat pengguna men-scroll
+window.addEventListener("scroll", revealOnScroll);
+
+// Panggil sekali di awal untuk memunculkan elemen yang sudah ada di layar
+revealOnScroll();
 });
 
 // Add interactive magic effects
