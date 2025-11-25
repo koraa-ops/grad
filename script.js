@@ -1,3 +1,33 @@
+// Intro Screen Handler
+document.addEventListener('DOMContentLoaded', function() {
+    const introScreen = document.getElementById('introScreen');
+    const mainContainer = document.getElementById('mainContainer');
+    
+    // Function to show main content
+    function showMainContent() {
+        introScreen.style.animation = 'fadeOutIntro 1s ease-out forwards';
+        setTimeout(() => {
+            introScreen.style.display = 'none';
+            mainContainer.style.display = 'flex';
+            mainContainer.style.animation = 'fadeInMain 1s ease-out';
+        }, 1000);
+    }
+    
+    // Click anywhere on intro screen to enter
+    if (introScreen) {
+        introScreen.addEventListener('click', showMainContent);
+        introScreen.addEventListener('touchstart', showMainContent);
+        
+        // Add keyboard support
+        document.addEventListener('keydown', function(e) {
+            if (introScreen.style.display !== 'none' && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                showMainContent();
+            }
+        });
+    }
+});
+
 // Add interactive magic effects
 document.addEventListener('DOMContentLoaded', function() {
     // Create additional sparkles on click (only on desktop)
