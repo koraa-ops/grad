@@ -1,0 +1,1139 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: #f4f4f4;
+}
+
+/* Animated Stars Background */
+.stars, .twinkling {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 0;
+}
+
+.stars {
+    background: #000 url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><circle cx="20" cy="20" r="1" fill="white" opacity="0.8"/><circle cx="50" cy="30" r="0.5" fill="white" opacity="0.6"/><circle cx="80" cy="10" r="1.5" fill="white" opacity="0.9"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.7"/><circle cx="90" cy="70" r="0.8" fill="white" opacity="0.8"/><circle cx="40" cy="80" r="1.2" fill="white" opacity="0.6"/></svg>') repeat;
+    z-index: 0;
+}
+
+.twinkling {
+    background: transparent url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><circle cx="30" cy="40" r="1" fill="white" opacity="0.4"/><circle cx="120" cy="60" r="0.8" fill="white" opacity="0.5"/><circle cx="180" cy="20" r="1.2" fill="white" opacity="0.3"/></svg>') repeat;
+    z-index: 0;
+    animation: move-twink-back 200s linear infinite;
+}
+
+@keyframes move-twink-back {
+    from { transform: translateX(0); }
+    to { transform: translateX(-200px); }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.envelope {
+    background: linear-gradient(145deg, #2d1b1b 0%, #1a0f0f 100%);
+    border: 3px solid #d4af37;
+    border-radius: 20px;
+    box-shadow: 
+        0 0 30px rgba(212, 175, 55, 0.3),
+        0 0 60px rgba(212, 175, 55, 0.2),
+        inset 0 0 50px rgba(0, 0, 0, 0.3);
+    max-width: 800px;
+    width: 100%;
+    padding: 40px;
+    position: relative;
+    animation: fadeInUp 1s ease-out;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.seal {
+    position: absolute;
+    top: -30px;
+    right: 30px;
+    z-index: 2;
+}
+
+.hogwarts-crest {
+    width: 120px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 100%);
+    padding: 10px;
+    backdrop-filter: blur(5px);
+}
+
+.crest-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.8);
+    }
+}
+
+
+.letter-content {
+    position: relative;
+    z-index: 1;
+}
+
+.letter-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #d4af37;
+}
+
+.hogwarts-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.logo-header-image {
+    width: 80px;
+    height: auto;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+    animation: glow 2s ease-in-out infinite alternate;
+    object-fit: contain;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    }
+    to {
+        text-shadow: 0 0 20px rgba(212, 175, 55, 0.8), 0 0 30px rgba(212, 175, 55, 0.6);
+    }
+}
+
+.letter-header h1 {
+    font-size: 18px;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.harry-elements {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 15px;
+    padding: 10px;
+}
+
+.mini-wand,
+.mini-owl,
+.mini-snitch {
+    font-size: 28px;
+    animation: miniFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.mini-wand {
+    animation-delay: 0s;
+}
+
+.mini-owl {
+    animation-delay: 1s;
+}
+
+.mini-snitch {
+    animation-delay: 2s;
+}
+
+.mini-wand:hover,
+.mini-owl:hover,
+.mini-snitch:hover {
+    transform: scale(1.3) rotate(15deg);
+}
+
+@keyframes miniFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(10deg);
+    }
+}
+
+.letter-body {
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+.greeting {
+    font-size: 18px;
+    color: #d4af37;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.name {
+    font-size: 26px;
+    color: #d4af37;
+    margin-bottom: 30px;
+    font-weight: 700;
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    letter-spacing: 2px;
+    padding: 15px;
+    background: rgba(212, 175, 55, 0.1);
+    border-radius: 8px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    animation: nameGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes nameGlow {
+    from {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+    }
+}
+
+.main-message {
+    margin: 30px 0;
+}
+
+.congratulations {
+    font-size: 42px;
+    color: #d4af37;
+    text-align: center;
+    margin: 30px 0;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    animation: slideIn 1s ease-out;
+    letter-spacing: 3px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.quote {
+    font-size: 18px;
+    color: #c9a961;
+    font-style: italic;
+    text-align: center;
+    margin: 25px 0;
+    padding: 15px;
+    border-left: 3px solid #d4af37;
+    border-right: 3px solid #d4af37;
+    background: rgba(212, 175, 55, 0.1);
+    font-family: 'Playfair Display', serif;
+}
+
+.message {
+    margin: 20px 0;
+    text-align: justify;
+    color: #e0e0e0;
+    line-height: 1.9;
+}
+
+.highlight {
+    color: #d4af37;
+    font-weight: 600;
+    font-style: italic;
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+.message em {
+    color: #c9a961;
+    font-style: italic;
+}
+
+.message strong {
+    color: #d4af37;
+    font-weight: 600;
+}
+
+/* Character Messages Styling */
+.character-messages {
+    margin: 30px 0;
+}
+
+.character-message {
+    display: flex;
+    margin: 25px 0;
+    animation: fadeInSection 1.5s ease-out;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.character-message.dumbledore {
+    flex-direction: row;
+}
+
+.character-message.hermione {
+    flex-direction: row-reverse;
+}
+
+.character-message.ron {
+    flex-direction: row;
+}
+
+.character-message.hagrid {
+    flex-direction: row-reverse;
+}
+
+.character-message.harry {
+    flex-direction: row;
+}
+
+.character-avatar {
+    flex-shrink: 0;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #d4af37;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    background: rgba(212, 175, 55, 0.1);
+}
+
+.character-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.message-bubble {
+    flex: 1;
+    padding: 20px;
+    border-radius: 15px;
+    position: relative;
+    max-width: calc(100% - 110px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.dumbledore-bubble {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(201, 169, 97, 0.1) 100%);
+    border-left: 4px solid #d4af37;
+}
+
+.hermione-bubble {
+    background: linear-gradient(135deg, rgba(139, 0, 0, 0.15) 0%, rgba(139, 0, 0, 0.1) 100%);
+    border-right: 4px solid #8b0000;
+}
+
+.ron-bubble {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.15) 0%, rgba(255, 107, 53, 0.1) 100%);
+    border-left: 4px solid #ff6b35;
+}
+
+.hagrid-bubble {
+    background: linear-gradient(135deg, rgba(45, 80, 22, 0.15) 0%, rgba(45, 80, 22, 0.1) 100%);
+    border-right: 4px solid #2d5016;
+}
+
+.harry-bubble {
+    background: linear-gradient(135deg, rgba(26, 26, 46, 0.15) 0%, rgba(26, 26, 46, 0.1) 100%);
+    border-left: 4px solid #1a1a2e;
+}
+
+.character-name {
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: #d4af37;
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+}
+
+.hermione-bubble .character-name {
+    color: #8b0000;
+}
+
+.ron-bubble .character-name {
+    color: #ff6b35;
+}
+
+.hagrid-bubble .character-name {
+    color: #2d5016;
+}
+
+.harry-bubble .character-name {
+    color: #1a1a2e;
+}
+
+.message-text {
+    color: #e0e0e0;
+    line-height: 1.8;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Section Styling */
+.closing-message {
+    margin: 35px 0;
+    padding: 25px;
+    background: rgba(212, 175, 55, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid #d4af37;
+    animation: fadeInSection 1.5s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+
+@keyframes fadeInSection {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section-title {
+    font-size: 22px;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+    letter-spacing: 1px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+}
+
+.message.special {
+    font-size: 17px;
+    color: #f4f4f4;
+    line-height: 2;
+    margin: 25px 0;
+    padding: 20px;
+    background: rgba(212, 175, 55, 0.08);
+    border-radius: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    text-align: center;
+    font-weight: 500;
+}
+
+.quote-section {
+    margin: 40px 0;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.15) 0%, rgba(201, 169, 97, 0.1) 100%);
+    border-radius: 15px;
+    border: 2px solid rgba(212, 175, 55, 0.3);
+    position: relative;
+}
+
+.quote-section::before,
+.quote-section::after {
+    content: '"';
+    font-size: 60px;
+    color: #d4af37;
+    opacity: 0.3;
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+}
+
+.quote-section::before {
+    top: 10px;
+    left: 20px;
+}
+
+.quote-section::after {
+    bottom: 10px;
+    right: 20px;
+}
+
+.quote-author {
+    text-align: right;
+    font-size: 14px;
+    color: #c9a961;
+    font-style: italic;
+    margin-top: 15px;
+    padding-right: 20px;
+}
+
+.signature {
+    margin-top: 40px;
+    text-align: right;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.signature-line {
+    font-style: italic;
+    color: #d4af37;
+    margin-bottom: 5px;
+}
+
+.signature-name {
+    font-size: 20px;
+    color: #d4af37;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.signature-date {
+    font-size: 14px;
+    color: #c9a961;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+.magic-wand {
+    font-size: 30px;
+    margin-top: 10px;
+    animation: rotate 3s linear infinite;
+    display: inline-block;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.floating-elements {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 24px;
+    color: #d4af37;
+    animation: float 6s ease-in-out infinite;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.8);
+}
+
+.sparkle-1 {
+    top: 10%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.sparkle-2 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 1s;
+}
+
+.sparkle-3 {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 2s;
+}
+
+.sparkle-4 {
+    top: 50%;
+    right: 10%;
+    animation-delay: 1.5s;
+}
+
+.sparkle-5 {
+    bottom: 20%;
+    right: 30%;
+    animation-delay: 2.5s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 1;
+    }
+}
+
+/* Harry Potter Character */
+.harry-potter-character {
+    position: fixed !important;
+    left: 80%;
+    top: 80%;
+    z-index: 10;
+    pointer-events: none;
+    animation: harryFlyAround 20s ease-in-out infinite !important;
+    will-change: transform, left, top;
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    /* Pastikan animasi tetap berjalan saat scroll */
+    animation-play-state: running !important;
+}
+
+@media (max-width: 768px) {
+    .harry-potter-character {
+        pointer-events: auto;
+        animation: harryFlyAroundMobile 25s ease-in-out infinite !important;
+        animation-play-state: running !important;
+    }
+}
+
+@keyframes harryFlyAround {
+    0% {
+        left: 80vw;
+        top: 80vh;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    12.5% {
+        left: 10vw;
+        top: 20vh;
+        transform: translate(-50%, -50%) scale(1.1) rotate(-5deg);
+    }
+    25% {
+        left: 30vw;
+        top: 10vh;
+        transform: translate(-50%, -50%) scale(1.05) rotate(5deg);
+    }
+    37.5% {
+        left: 60vw;
+        top: 30vh;
+        transform: translate(-50%, -50%) scale(1.15) rotate(-3deg);
+    }
+    50% {
+        left: 80vw;
+        top: 60vh;
+        transform: translate(-50%, -50%) scale(1.05) rotate(3deg);
+    }
+    62.5% {
+        left: 70vw;
+        top: 20vh;
+        transform: translate(-50%, -50%) scale(1.1) rotate(-5deg);
+    }
+    75% {
+        left: 40vw;
+        top: 30vh;
+        transform: translate(-50%, -50%) scale(1.05) rotate(5deg);
+    }
+    87.5% {
+        left: 20vw;
+        top: 60vh;
+        transform: translate(-50%, -50%) scale(1.1) rotate(-3deg);
+    }
+    100% {
+        left: 80vw;
+        top: 80vh;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes harryFlyAroundMobile {
+    0% {
+        left: 80%;
+        top: 85%;
+        transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+    }
+    20% {
+        left: 10%;
+        top: 15%;
+        transform: translate(-50%, -50%) scale(0.85) rotate(-5deg);
+    }
+    40% {
+        left: 50%;
+        top: 10%;
+        transform: translate(-50%, -50%) scale(0.9) rotate(5deg);
+    }
+    60% {
+        left: 80%;
+        top: 30%;
+        transform: translate(-50%, -50%) scale(0.85) rotate(-3deg);
+    }
+    80% {
+        left: 30%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(0.9) rotate(3deg);
+    }
+    100% {
+        left: 80%;
+        top: 85%;
+        transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+    }
+}
+
+.harry-image {
+    width: 200px;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+    animation: harryGlow 3s ease-in-out infinite;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+@keyframes harryGlow {
+    0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.4));
+    }
+    50% {
+        filter: drop-shadow(0 0 30px rgba(212, 175, 55, 0.7));
+    }
+}
+
+/* Magic Wand */
+.magic-wand-element {
+    position: absolute;
+    top: 50px;
+    right: -40px;
+    width: 8px;
+    height: 120px;
+    transform-origin: top center;
+    animation: wandWave 2s ease-in-out infinite;
+}
+
+@keyframes wandWave {
+    0%, 100% {
+        transform: rotate(-15deg);
+    }
+    50% {
+        transform: rotate(15deg);
+    }
+}
+
+.wand-stick {
+    width: 6px;
+    height: 100px;
+    background: linear-gradient(180deg, #8b6914 0%, #5a4a2a 100%);
+    border-radius: 3px;
+    margin: 0 auto;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.wand-tip {
+    width: 12px;
+    height: 20px;
+    background: radial-gradient(circle, #d4af37 0%, #b8941f 100%);
+    border-radius: 50% 50% 0 0;
+    margin: 0 auto;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    animation: wandTipGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes wandTipGlow {
+    0%, 100% {
+        box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 1);
+    }
+}
+
+.wand-sparkle {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 20px;
+    animation: sparklePulse 1s ease-in-out infinite;
+}
+
+@keyframes sparklePulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(0.8);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+/* Wizard Hat */
+.wizard-hat {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: hatFloat 3s ease-in-out infinite;
+}
+
+@keyframes hatFloat {
+    0%, 100% {
+        transform: translateX(-50%) translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateX(-50%) translateY(-10px) rotate(5deg);
+    }
+}
+
+.hat-cone {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 100px solid #1a1a2e;
+    position: relative;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.5));
+}
+
+.hat-cone::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: -35px;
+    width: 0;
+    height: 0;
+    border-left: 35px solid transparent;
+    border-right: 35px solid transparent;
+    border-bottom: 90px solid #2d1b1b;
+}
+
+.hat-brim {
+    width: 100px;
+    height: 15px;
+    background: #1a1a2e;
+    border-radius: 50%;
+    position: absolute;
+    top: 95px;
+    left: -50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+}
+
+.hat-star {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 25px;
+    animation: starRotate 2s linear infinite;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.8));
+}
+
+@keyframes starRotate {
+    from {
+        transform: translateX(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateX(-50%) rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .envelope {
+        padding: 25px;
+        margin: 10px;
+    }
+    
+    .logo-header-image {
+        width: 60px;
+    }
+    
+    .letter-header h1 {
+        font-size: 14px;
+    }
+    
+    .congratulations {
+        font-size: 32px;
+    }
+    
+    .quote {
+        font-size: 16px;
+    }
+    
+    .message {
+        font-size: 15px;
+    }
+    
+    .seal {
+        top: -40px;
+        right: 20px;
+    }
+    
+    .hogwarts-crest {
+        width: 80px;
+        height: 95px;
+    }
+    
+    /* Harry Potter Character - Tampilkan di mobile dengan ukuran lebih kecil */
+    .harry-potter-character {
+        opacity: 0.9;
+        /* Animation sudah didefinisikan di @keyframes harryFlyAroundMobile */
+    }
+    
+    .harry-image {
+        width: 120px;
+        height: auto;
+    }
+    
+    .magic-wand-element {
+        display: none;
+    }
+    
+    .harry-elements {
+        gap: 15px;
+        margin-top: 10px;
+    }
+    
+    .mini-wand,
+    .mini-owl,
+    .mini-snitch {
+        font-size: 20px;
+    }
+    
+    /* Tampilkan sparkles dengan ukuran lebih kecil untuk mobile */
+    .floating-elements {
+        opacity: 0.7;
+    }
+    
+    .sparkle {
+        font-size: 18px;
+    }
+    
+    /* Aktifkan animasi untuk mobile */
+    .twinkling {
+        animation: move-twink-back 300s linear infinite;
+    }
+    
+    .closing-message {
+        padding: 20px;
+        margin: 25px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .envelope {
+        padding: 20px;
+    }
+    
+    .congratulations {
+        font-size: 28px;
+        letter-spacing: 2px;
+    }
+    
+    .letter-body {
+        font-size: 14px;
+    }
+    
+    .section-title {
+        font-size: 18px;
+    }
+    
+    .message.special {
+        font-size: 15px;
+        padding: 15px;
+    }
+    
+    .closing-message {
+        padding: 20px;
+        margin: 25px 0;
+    }
+    
+    /* Tampilkan karakter dengan ukuran lebih kecil di mobile */
+    .harry-potter-character {
+        opacity: 0.85;
+        /* Animation sudah didefinisikan di @keyframes harryFlyAroundMobile */
+    }
+    
+    .harry-image {
+        width: 100px;
+        height: auto;
+    }
+    
+    /* Perkecil elemen dekoratif */
+    .harry-elements {
+        gap: 10px;
+    }
+    
+    .mini-wand,
+    .mini-owl,
+    .mini-snitch {
+        font-size: 18px;
+    }
+    
+    /* Tampilkan sparkles dengan ukuran lebih kecil */
+    .floating-elements {
+        opacity: 0.6;
+    }
+    
+    .sparkle {
+        font-size: 16px;
+    }
+    
+    /* Aktifkan animasi untuk mobile */
+    .twinkling {
+        animation: move-twink-back 400s linear infinite;
+    }
+    
+    .stars {
+        opacity: 0.7;
+    }
+    
+    /* Tambahkan animasi untuk section di mobile */
+    .character-message {
+        animation: fadeInSection 1.5s ease-out;
+    }
+    
+    .quote-section {
+        animation: fadeInSection 1.5s ease-out;
+    }
+    
+    .closing-message {
+        animation: fadeInSection 1.5s ease-out;
+    }
+    
+    /* Tambahkan animasi untuk nama */
+    .name {
+        animation: nameGlow 2s ease-in-out infinite alternate, fadeInUp 1s ease-out;
+    }
+    
+    /* Tambahkan animasi untuk congratulations */
+    .congratulations {
+        animation: slideIn 1s ease-out, glow 2s ease-in-out infinite alternate;
+    }
+    
+    /* Tambahkan animasi untuk elemen dekoratif */
+    .mini-wand,
+    .mini-owl,
+    .mini-snitch {
+        animation: miniFloat 3s ease-in-out infinite;
+    }
+    
+    .character-avatar {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .message-bubble {
+        padding: 12px;
+        max-width: calc(100% - 70px);
+    }
+    
+    .character-name {
+        font-size: 13px;
+    }
+    
+    .message-text {
+        font-size: 13px;
+    }
+    
+    /* Perbaiki spacing section */
+    .closing-message {
+        padding: 15px;
+        margin: 20px 0;
+    }
+    
+    .quote-section {
+        padding: 20px;
+        margin: 30px 0;
+    }
+    
+    .quote {
+        font-size: 14px;
+        padding: 12px;
+    }
+    
+    /* Kurangi efek glow untuk performa */
+    .logo-header-image {
+        filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+    }
+    
+    .name {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+}
+
+@media (max-width: 480px) {
+    .seal {
+        top: -35px;
+        right: 15px;
+    }
+    
+    .hogwarts-crest {
+        width: 60px;
+        height: 70px;
+    }
+    
+    .logo-header-image {
+        width: 50px;
+    }
+    
+    /* Animasi karakter sudah didefinisikan di @keyframes harryFlyAroundMobile */
+    
+    /* Tambahkan animasi untuk elemen dekoratif */
+    .harry-elements {
+        animation: fadeInUp 1s ease-out;
+    }
+}
+
